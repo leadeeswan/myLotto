@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>로또 번호 추천</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🎲 로또 번호 추천</h1>
+            <p>행운의 번호를 찾아보세요!</p>
+        </header>
+
+        <main class="main">
+            <div class="mode-selector">
+                <button class="mode-btn active" data-mode="random">완전 랜덤</button>
+                <button class="mode-btn" data-mode="custom">일부 선택</button>
+            </div>
+
+            <div class="input-section">
+                <div class="random-mode active">
+                    <div class="set-selector">
+                        <label for="setCount">생성할 세트 수:</label>
+                        <select id="setCount">
+                            <option value="1">1세트</option>
+                            <option value="2">2세트</option>
+                            <option value="3">3세트</option>
+                            <option value="4">4세트</option>
+                            <option value="5">5세트</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="custom-mode">
+                    <div class="number-input">
+                        <h3>원하는 번호를 선택하세요 (최대 6개)</h3>
+                        <div class="number-grid">
+                            <!-- 1-45 번호 버튼들이 JavaScript로 생성됩니다 -->
+                        </div>
+                        <div class="selected-numbers">
+                            <span class="label">선택된 번호:</span>
+                            <div class="selected-list"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-section">
+                <button class="generate-btn">번호 생성</button>
+            </div>
+
+            <div class="result-section">
+                <div class="result-header">
+                    <h3>생성된 번호</h3>
+                    <div class="result-buttons">
+                        <button class="save-btn" style="display: none;">히스토리 저장</button>
+                        <button class="save-db-btn" style="display: none;">DB 저장</button>
+                    </div>
+                </div>
+                <div class="number-sets"></div>
+            </div>
+
+            <div class="history-section">
+                <div class="history-header">
+                    <h3>번호 히스토리</h3>
+                    <button class="clear-history-btn">전체 삭제</button>
+                </div>
+                <div class="history-list"></div>
+            </div>
+
+            <div class="saved-section">
+                <div class="saved-header">
+                    <h3>DB 저장된 번호</h3>
+                    <button class="refresh-saved-btn">새로고침</button>
+                </div>
+                <div class="saved-list"></div>
+            </div>
+
+            <div class="lottery-analysis-section">
+                <div class="analysis-header">
+                    <h3>당첨 분석</h3>
+                </div>
+                
+                <div class="analysis-mode-selector">
+                    <button class="analysis-mode-btn active" data-analysis-mode="results">로또 당첨 결과</button>
+                    <button class="analysis-mode-btn" data-analysis-mode="check">당첨 확인</button>
+                </div>
+
+                <div class="analysis-input-section">
+                    <div class="results-mode active">
+                        <div class="results-content">
+                            <div class="results-buttons">
+                                <button class="view-results-btn">결과 보기</button>
+                            </div>
+                            
+                            <div class="api-fetch-section">
+                                <div class="fetch-single">
+                                    <label for="drawNoInput">회차 번호:</label>
+                                    <input type="number" id="drawNoInput" placeholder="예: 1100" min="1" max="2000">
+                                    <button class="fetch-single-btn">API에서 가져오기</button>
+                                </div>
+                                
+                                <div class="fetch-range">
+                                    <label for="startDrawNo">범위:</label>
+                                    <input type="number" id="startDrawNo" placeholder="시작 회차" min="1" max="2000">
+                                    <span>~</span>
+                                    <input type="number" id="endDrawNo" placeholder="끝 회차" min="1" max="2000">
+                                    <button class="fetch-range-btn">범위 가져오기</button>
+                                </div>
+                            </div>
+                            <div class="results-stats"></div>
+                            <div class="results-list"></div>
+                        </div>
+                    </div>
+
+                    <div class="check-mode">
+                        <div class="check-content">
+                            <div class="winning-check-form">
+                                <div class="draw-selector">
+                                    <label for="winningDrawNo">단일 회차:</label>
+                                    <input type="number" id="winningDrawNo" placeholder="예: 1100" min="1" max="2000">
+                                    <button class="check-all-btn">확인</button>
+                                </div>
+                                <div class="draw-range-selector">
+                                    <label for="winningStartDrawNo">회차 범위:</label>
+                                    <input type="number" id="winningStartDrawNo" placeholder="시작 회차" min="1" max="2000">
+                                    <span>~</span>
+                                    <input type="number" id="winningEndDrawNo" placeholder="끝 회차" min="1" max="2000">
+                                    <button class="check-range-btn">범위 확인</button>
+                                </div>
+                            </div>
+                            
+                            <div class="winning-summary"></div>
+                            <div class="winning-results"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
